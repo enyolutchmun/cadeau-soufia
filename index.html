@@ -209,6 +209,27 @@
     margin-top:12px;
   }
 
+  .hotel-choice{
+    display:flex;
+    gap:22px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .hotel-option{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:17px;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .hotel-option input{
+    accent-color:var(--wine);
+    width:16px;
+    height:16px;
+    cursor:pointer;
+  }
+
   .signature-block{
     text-align:center;
     margin-top:34px;
@@ -289,12 +310,27 @@
 
     <p class="message">Tu m'as demandé un cadeau pas physique, alors j'ai pensé à ça. J'espère que ça te plaira. Le seul défaut, c'est qu'il faudra être un peu patiente avant d'en profiter.</p>
     <p class="message">Direction Stirling, une petite ville écossaise à environ 1h de train d'Edinburgh, pleine d'histoire. Au programme&nbsp;: visite du château, Wallace Monument et d'autres coins historiques. La ville est piétonne, on se promènera partout sans se presser.</p>
-    <p class="message">On logera au <em>Colessio</em>, installé dans un ancien bâtiment à deux pas du château.</p>
+    <p class="message">On logera au <em>Colessio</em> ou au <em>Stirling Highland Hotel</em>, c'est toi qui choisis.</p>
 
     <div class="voucher">
       <p class="voucher-title">Bon pour un séjour</p>
       <p class="voucher-main">2 nuits · Stirling, Écosse</p>
       <p class="voucher-sub">Train, logement et compagnie inclus</p>
+    </div>
+
+    <div class="date-section">
+      <p class="date-label">L'hôtel, c'est toi qui choisis&nbsp;:</p>
+      <div class="hotel-choice">
+        <label class="hotel-option">
+          <input type="radio" name="hotel" value="Colessio" onchange="echoHotel()">
+          <span>Colessio</span>
+        </label>
+        <label class="hotel-option">
+          <input type="radio" name="hotel" value="Stirling Highland Hotel" onchange="echoHotel()">
+          <span>Stirling Highland Hotel</span>
+        </label>
+      </div>
+      <p class="date-echo" id="hotelEcho"></p>
     </div>
 
     <div class="date-section">
@@ -319,6 +355,17 @@
 function openLetter(){
   document.getElementById('envelope').style.display = 'none';
   document.getElementById('letter').style.display = 'block';
+}
+function echoHotel(){
+  var radios = document.getElementsByName('hotel');
+  var out = document.getElementById('hotelEcho');
+  for(var i=0;i<radios.length;i++){
+    if(radios[i].checked){
+      out.textContent = 'Va pour ' + radios[i].value + '.';
+      return;
+    }
+  }
+  out.textContent = '';
 }
 function echoDate(){
   var val = document.getElementById('datePick').value;
